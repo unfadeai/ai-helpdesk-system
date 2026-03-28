@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+
+<h2>AI Helpdesk Chat</h2>
+
+<input id="msg" placeholder="type your problem">
+<button onclick="send()">send</button>
+
+<p id="reply"></p>
+
+<script>
+
+async function send(){
+
+let msg=document.getElementById("msg").value;
+
+let res=await fetch("http://127.0.0.1:8000/chat",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({message:msg})
+
+});
+
+let data=await res.json();
+
+document.getElementById("reply").innerText=data.reply;
+
+}
+
+</script>
+
+</body>
+
+</html>
